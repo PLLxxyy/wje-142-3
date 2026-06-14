@@ -68,6 +68,29 @@ export interface RectificationOrder {
   item_photo_url?: string;
 }
 
+export interface Notification {
+  id: number;
+  user_id: number;
+  title: string;
+  content: string;
+  type: 'info' | 'warning' | 'success';
+  related_type: string | null;
+  related_id: number | null;
+  is_read: number;
+  created_at: string;
+}
+
+export interface NotificationListResponse {
+  list: Notification[];
+  pagination: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
+  unread_count: number;
+}
+
 function getToken(): string | null {
   return localStorage.getItem('token');
 }
@@ -246,4 +269,25 @@ export async function uploadImage(base64: string, filename: string): Promise<str
     body: JSON.stringify({ image: base64, filename }),
   }) as { url: string };
   return data.url;
+}
+
+export async function getNotifications(page = 1, pageSize = 20, unreadOnly = false) {
+  const url = `/notifications?page=${page}&pageSize=${pageSize}&unread_only=${unreadOnly}`;
+  return request(url) as Promise<NotificationListResponse>;
+}
+
+export async function getUnreadCount() {
+  return request('/notifications/unread-count') as Promise<{ unread_count: number }>;
+}
+
+export async function markNotificationRead(id: number) {
+  return request(`/notifications/${id}/read`, {
+    method: 'PUT',
+  }) as Promise<{ success: boolean; unread_count: number }>;
+}
+
+export async function markAllNotificationsRead() {
+  return request('/notifications/read-all', {
+    method: 'PUT',
+  }) as Promise<{ success: boolean; unread_count: number }>;
 }

@@ -7,6 +7,7 @@ import authRoutes from './routes/auth';
 import taskRoutes from './routes/tasks';
 import rectificationRoutes from './routes/rectifications';
 import adminRoutes from './routes/admin';
+import notificationRoutes from './routes/notifications';
 import { authMiddleware } from './middleware/auth';
 
 const app = express();
@@ -51,6 +52,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/tasks', authMiddleware, taskRoutes);
 app.use('/api/rectifications', authMiddleware, rectificationRoutes);
 app.use('/api/admin', authMiddleware, adminRoutes);
+app.use('/api/notifications', authMiddleware, notificationRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {

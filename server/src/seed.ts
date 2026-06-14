@@ -5,13 +5,14 @@ function seed() {
   console.log('开始插入测试数据...');
 
   // Clear existing data
+  db.exec('DELETE FROM notifications');
   db.exec('DELETE FROM rectification_orders');
   db.exec('DELETE FROM inspection_items');
   db.exec('DELETE FROM tasks');
   db.exec('DELETE FROM users');
 
   // Reset auto increment
-  db.exec("DELETE FROM sqlite_sequence WHERE name IN ('users', 'tasks', 'inspection_items', 'rectification_orders')");
+  db.exec("DELETE FROM sqlite_sequence WHERE name IN ('users', 'tasks', 'inspection_items', 'rectification_orders', 'notifications')");
 
   const hashedPassword = bcrypt.hashSync('123456', 10);
 

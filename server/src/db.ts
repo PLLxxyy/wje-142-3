@@ -70,6 +70,19 @@ db.exec(`
     FOREIGN KEY (responsible_person) REFERENCES users(id),
     FOREIGN KEY (reviewed_by) REFERENCES users(id)
   );
+
+  CREATE TABLE IF NOT EXISTS notifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    type TEXT NOT NULL DEFAULT 'info' CHECK(type IN ('info', 'warning', 'success')),
+    related_type TEXT,
+    related_id INTEGER,
+    is_read INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+  );
 `);
 
 export default db;

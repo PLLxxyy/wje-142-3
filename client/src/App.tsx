@@ -6,6 +6,7 @@ import InspectTask from './pages/InspectTask';
 import RectificationList from './pages/RectificationList';
 import RectificationDetail from './pages/RectificationDetail';
 import AdminDashboard from './pages/AdminDashboard';
+import NotificationCenter from './components/NotificationCenter';
 
 type Page =
   | { name: 'login' }
@@ -84,6 +85,12 @@ export default function App() {
     window.scrollTo(0, 0);
   }, []);
 
+  const handleNotificationNavigate = useCallback((relatedType: string | null, relatedId: number | null) => {
+    if (relatedType === 'rectification' && relatedId) {
+      navigate({ name: 'rectification-detail', orderId: relatedId });
+    }
+  }, [navigate]);
+
   if (loading) {
     return (
       <div className="loading">
@@ -130,6 +137,7 @@ export default function App() {
               );
             })}
           </nav>
+          <NotificationCenter onNavigate={handleNotificationNavigate} />
           <span className="user-info">
             {user.display_name} ({ROLE_LABELS[user.role]})
           </span>
